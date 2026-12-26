@@ -5,7 +5,8 @@ add_rust_executable(TARGET clamonacc_cargo BIN clamonacc
     SOURCE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     BINARY_DIRECTORY "${CMAKE_BINARY_DIR}"
     ENVIRONMENT "CLAMAV_BUILD_VERSION=${PACKAGE_VERSION}${VERSION_SUFFIX}"
-                "CLAMAV_CONFDIR=${CONFDIR}")
+                "CLAMAV_CONFDIR=${CONFDIR}"
+    DEPENDS "${CMAKE_SOURCE_DIR}/common/optparser.c")
 
 # An imported target alone has no `cmake --build --target clamonacc` rule.
 # Use a real executable target with a directory-local copy link rule. This

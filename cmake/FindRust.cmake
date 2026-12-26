@@ -224,7 +224,7 @@ endfunction()
 function(add_rust_executable)
     set(options)
     set(oneValueArgs TARGET BIN SOURCE_DIRECTORY BINARY_DIRECTORY)
-    set(multiValueArgs ENVIRONMENT)
+    set(multiValueArgs ENVIRONMENT DEPENDS)
     cmake_parse_arguments(ARGS "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
     if(NOT ARGS_BIN)
         set(ARGS_BIN "${ARGS_TARGET}")
@@ -242,7 +242,7 @@ function(add_rust_executable)
         COMMAND ${CMAKE_COMMAND} -E env ${ARGS_ENVIRONMENT} "RUSTFLAGS=${RUSTFLAGS}"
             ${cargo_EXECUTABLE} ${MY_CARGO_ARGS}
         WORKING_DIRECTORY "${ARGS_SOURCE_DIRECTORY}"
-        DEPENDS ${EXE_SOURCES} "${ARGS_SOURCE_DIRECTORY}/Cargo.toml"
+        DEPENDS ${EXE_SOURCES} ${ARGS_DEPENDS} "${ARGS_SOURCE_DIRECTORY}/Cargo.toml"
             "${CMAKE_SOURCE_DIR}/Cargo.toml" "${CMAKE_SOURCE_DIR}/Cargo.lock"
         COMMENT "Building Rust executable ${ARGS_BIN}"
         VERBATIM)

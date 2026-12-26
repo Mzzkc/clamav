@@ -92,6 +92,7 @@ class BuildContract(unittest.TestCase):
         # build.rs reads CONFDIR from this variable: clamonacc.conf and clamd.conf
         # default to the directory CMake installs the samples in.
         self.assertIn('"CLAMAV_CONFDIR=${CONFDIR}"', wiring)
+        self.assertIn('DEPENDS "${CMAKE_SOURCE_DIR}/common/optparser.c"', wiring)
         helper = (ROOT / 'cmake/FindRust.cmake').read_text().split('function(add_rust_executable)', 1)[1].split('endfunction()', 1)[0]
         self.assertRegex(helper, r'add_executable\([^\n]*IMPORTED', 'TARGET_FILE needs an executable target')
         self.assertIn('--locked', helper)
@@ -99,6 +100,7 @@ class BuildContract(unittest.TestCase):
         self.assertIn('Cargo.lock', helper)
         self.assertIn('Cargo.toml', helper)
         self.assertIn('VERBATIM', helper)
+        self.assertIn('${ARGS_DEPENDS}', helper)
 
     def test_existing_consumers_and_scope(self):
         root = (ROOT / 'CMakeLists.txt').read_text()
